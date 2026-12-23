@@ -14,6 +14,9 @@ import {
   X,
 } from "lucide-react";
 
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+
 import "./App.css";
 
 function App() {
@@ -84,7 +87,6 @@ function App() {
 
   return (
     <div className="app-container">
-
       <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}`}>
         <div className="logo">
           <div className="logo-icon">
@@ -92,19 +94,19 @@ function App() {
           </div>
           <h2>LearnAI</h2>
 
-          <button
-            className="close-menu"
-            onClick={() => setMenuOpen(false)}
-          >
+          <button className="close-menu" onClick={() => setMenuOpen(false)}>
             <X />
           </button>
         </div>
 
-        <button className="new-chat" onClick={() => {
-          setQuestion("");
-          setAnswer("");
-          setError("");
-        }}>
+        <button
+          className="new-chat"
+          onClick={() => {
+            setQuestion("");
+            setAnswer("");
+            setError("");
+          }}
+        >
           <MessageSquare size={18} />
           New Learning Session
         </button>
@@ -170,9 +172,8 @@ function App() {
             </h1>
 
             <p>
-              Your personal AI learning companion.
-              Ask questions, understand concepts and
-              improve your knowledge.
+              Your personal AI learning companion. Ask questions, understand
+              concepts and improve your knowledge.
             </p>
           </div>
 
@@ -186,9 +187,7 @@ function App() {
                   key={index}
                   onClick={() => setQuestion(item.title)}
                 >
-                  <div className="suggestion-icon">
-                    {item.icon}
-                  </div>
+                  <div className="suggestion-icon">{item.icon}</div>
 
                   <h4>{item.title}</h4>
                   <p>{item.description}</p>
@@ -223,11 +222,7 @@ function App() {
                   </select>
                 </div>
 
-                <button
-                  type="submit"
-                  className="ask-button"
-                  disabled={loading}
-                >
+                <button type="submit" className="ask-button" disabled={loading}>
                   {loading ? "Generating..." : "Ask AI"}
                   <Send size={17} />
                 </button>
@@ -256,7 +251,9 @@ function App() {
               </h3>
 
               <div className="answer-content">
-                {answer}
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  {answer}
+                </ReactMarkdown>
               </div>
             </div>
           )}

@@ -93,10 +93,33 @@ export const askAI = async (req, res) => {
             }
         });
 
-    } catch (error) {
+       } catch (error) {
 
-        console.error("Gemini API Error:", error);
+        console.error("Gemini API Error:", error.message);
 
+        // Gemini daily request limit reached
+        if (
+            error.status === 429 ||
+            error.statusCode === 429
+        ) {
+            return res.status(429).json({
+                success: false,
+                message: "Daily AI request limit reached. Please try again after some time."
+            });
+        }
+
+        // Gemini service temporarily unavailable
+        if (
+            error.status === 503 ||
+            error.statusCode === 503
+        ) {
+            return res.status(503).json({
+                success: false,
+                message: "AI service is currently busy. Please try again shortly."
+            });
+        }
+
+        // Other errors
         return res.status(500).json({
             success: false,
             message: "Unable to generate an AI response. Please try again."
